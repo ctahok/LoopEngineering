@@ -1,0 +1,17 @@
+name: ""
+type: adversarial
+schedule: "0 */2 * * *"
+builder:
+  provider: deepseek
+  model: deepseek-chat
+verifier:
+  provider: gemini
+  model: gemini-3.5-flash
+  scoring_prompt: "Rate this output 1-10 for quality"
+termination:
+  max_iterations: 5
+  condition: "score >= 7"
+  stable_cycles: 2        # must pass 2 consecutive cycles
+error_handling:
+  on_tool_fail: skip_iteration
+state_file: ~/.hermes/loops/state/<name>.json

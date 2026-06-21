@@ -1,0 +1,14 @@
+name: ""
+type: deterministic
+schedule: "*/5 * * * *"
+builder:
+  provider: deepseek
+  model: deepseek-chat
+verifier: test-suite     # test-suite | exit-code | file-exists
+termination:
+  max_iterations: 5
+  condition: "all_tests_pass"
+error_handling:
+  on_tool_fail: retry
+  max_retries: 2
+state_file: ~/.hermes/loops/state/<name>.json

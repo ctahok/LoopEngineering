@@ -1,0 +1,16 @@
+name: ""
+type: self-critique
+schedule: "manual"
+model:
+  provider: deepseek
+  model: deepseek-chat
+phases:
+  - build: "Build/implement the feature"
+  - critique: "Find all issues in what was built"
+  - fix: "Fix all issues identified"
+termination:
+  max_iterations: 5
+  condition: "no_issues_found_in_critique"
+error_handling:
+  on_tool_fail: retry_once
+state_file: ~/.hermes/loops/state/<name>.json
