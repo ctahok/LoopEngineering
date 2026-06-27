@@ -1,0 +1,23 @@
+{
+  "name": "",
+  "type": "self-critique",
+  "iteration": 0,
+  "max_iterations": 5,
+  "status": "active",
+  "maker": {
+    "provider": "",
+    "model": ""
+  },
+  "checker": {
+    "provider": "",
+    "model": "",
+    "threshold": 7,
+    "phases": ["build", "critique", "fix"]
+  },
+  "target": "",
+  "last_scan_hash": "",
+  "last_scan_result": "",
+  "noop_count": 0,
+  "created_at": "",
+  "last_run": ""
+}

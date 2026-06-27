@@ -1,14 +1,39 @@
-name: ""
-type: deterministic
-schedule: "*/5 * * * *"
-builder:
-  provider: deepseek
-  model: deepseek-chat
-verifier: test-suite     # test-suite | exit-code | file-exists
-termination:
-  max_iterations: 5
-  condition: "all_tests_pass"
-error_handling:
-  on_tool_fail: retry
-  max_retries: 2
-state_file: ~/.hermes/loops/state/<name>.json
+# Loop Engineering — Project Loops Setup
+# Syntax: yaml
+# Each entry is a hermes cron job definition
+
+deterministic:
+  name: "app-health"
+  description: "Health check: compile, test, dependency scan against a project target"
+  file: "~/.hermes/loops/state/app-health.json"
+  schedule: "*/15 * * * *"
+  maker: { provider: "deepseek", model: "deepseek-chat" }
+  checker: { provider: "gemini", model: "gemini-3.5-flash", threshold: 7 }
+  termination: { max_iterations: 5, condition: "no_errors_found" }
+
+adversarial:
+  name: "ui-audit"
+  description: "UI quality audit: adversarial builder/verifier split"
+  file: "~/.hermes/loops/state/ui-audit.json"
+  schedule: "0 */4 * * *"
+  maker: { provider: "deepseek", model: "deepseek-chat" }
+  checker: { provider: "gemini", model: "gemini-3.5-flash", threshold: 7 }
+  termination: { max_iterations: 5, condition: "score >= 7", stable_cycles: 2 }
+
+post-merge:
+  name: "post-merge-cleanup"
+  description: "Post-merge: scan for TODOs, deprecations, tech debt after merges"
+  file: "~/.hermes/loops/state/post-merge.json"
+  schedule: "0 3 * * *"
+  maker: { provider: "deepseek", model: "deepseek-chat" }
+  checker: { provider: "gemini", model: "gemini-3.5-flash", threshold: 7 }
+  termination: { max_iterations: 5, condition: "all_items_processed" }
+
+dependency:
+  name: "dependency-sweeper"
+  description: "Dependency sweeper: scan for outdated deps, apply safe patches"
+  file: "~/.hermes/loops/state/dependency-sweep.json"
+  schedule: "0 2 * * 0"
+  maker: { provider: "deepseek", model: "deepseek-chat" }
+  checker: { provider: "gemini", model: "gemini-3.5-flash", threshold: 7 }
+  termination: { max_iterations: 5, condition: "all_updates_applied_or_escalated" }
